@@ -3,6 +3,7 @@ import { troubleSpotCards } from "./cards/trouble-spots";
 import { patternCards } from "./cards/patterns";
 import { hijackCards } from "./cards/hijacks";
 import { templateCards } from "./cards/templates";
+import { implementationCards } from "./cards/implementations";
 
 export const decks: Deck[] = [
   {
@@ -25,6 +26,11 @@ export const decks: Deck[] = [
     name: "Code Templates",
     tagline: "Write the skeleton from memory",
   },
+  {
+    id: "impl",
+    name: "Implementations",
+    tagline: "Full TypeScript solutions to look over",
+  },
 ];
 
 export const allCards: Card[] = [
@@ -32,6 +38,7 @@ export const allCards: Card[] = [
   ...patternCards,
   ...hijackCards,
   ...templateCards,
+  ...implementationCards,
 ];
 
 export function getDeck(deckId: string): Deck | undefined {

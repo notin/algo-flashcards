@@ -48,7 +48,7 @@ export function Flashcard({
             className="text-[15px] leading-relaxed text-white/90"
           />
           {card.code && (
-            <pre className="mt-3 overflow-x-auto rounded-lg bg-background/80 p-3 font-mono text-xs leading-relaxed text-white/80">
+            <pre className="mt-3 overflow-x-auto whitespace-pre rounded-lg bg-background/80 p-3 font-mono text-[11px] leading-relaxed text-white/85">
               {card.code}
             </pre>
           )}

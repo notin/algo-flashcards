@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAtomValue } from "jotai";
 import { getCards, getDeck } from "@/data/decks";
@@ -11,6 +12,10 @@ export function BrowseDeck({ deckId }: { deckId: string }) {
   const deck = getDeck(deckId);
   const cards = getCards(deckId);
   const progress = useAtomValue(progressAtom);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   if (!deck) {
     return (
@@ -43,7 +48,7 @@ export function BrowseDeck({ deckId }: { deckId: string }) {
 
       <ul className="space-y-3">
         {cards.map((card, i) => {
-          const p = progress[card.id];
+          const p = mounted ? progress[card.id] : undefined;
           const box = p?.box ?? 0;
           return (
             <li
@@ -66,7 +71,7 @@ export function BrowseDeck({ deckId }: { deckId: string }) {
                 className="text-sm leading-relaxed text-white/70"
               />
               {card.code && (
-                <pre className="mt-3 overflow-x-auto rounded-lg bg-background/80 p-3 font-mono text-xs leading-relaxed text-white/80">
+                <pre className="mt-3 overflow-x-auto whitespace-pre rounded-lg bg-background/80 p-3 font-mono text-[11px] leading-relaxed text-white/85">
                   {card.code}
                 </pre>
               )}

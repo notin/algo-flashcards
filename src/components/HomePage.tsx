@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAtomValue } from "jotai";
 import { allCards, decks, getCards } from "@/data/decks";
@@ -8,8 +9,15 @@ import { progressAtom } from "@/store/atoms";
 import { DeckCard } from "./DeckCard";
 
 export function HomePage() {
-  const progress = useAtomValue(progressAtom);
-  const now = Date.now();
+  const stored = useAtomValue(progressAtom);
+  // Wait for mount so localStorage progress and Date.now() match the client.
+  const [ready, setReady] = useState(false);
+  const [now, setNow] = useState(0);
+  useEffect(() => {
+    setNow(Date.now());
+    setReady(true);
+  }, []);
+  const progress = ready ? stored : {};
   const overall = deckCounts(allCards, progress, now);
   const dueOrNew = overall.due + overall.fresh;
 

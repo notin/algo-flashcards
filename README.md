@@ -4,7 +4,7 @@ A mobile-first flashcard app for drilling coding-interview algorithm patterns on
 
 ## Features
 
-- 4 decks (~90 cards): Trouble Spots, Pattern Recognition, Keyword Hijacks & Decisions, and Code Templates
+- 5 decks (~125 cards): Trouble Spots, Pattern Recognition, Keyword Hijacks & Decisions, Code Templates, and full TypeScript Implementations
 - Leitner-box spaced repetition (5 boxes, intervals of 0/1/3/7/14 days) with two-button grading: **Again** and **Got it**
 - Progress persisted in `localStorage` — no accounts, no backend, works offline once loaded
 - Tap-to-flip 3D card animation, thumb-zone grading buttons, dark theme
